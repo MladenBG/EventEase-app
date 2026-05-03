@@ -1,0 +1,33 @@
+@page "/events"
+@using EventEase.Models
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<h2>Upcoming Events</h2>
+
+<div class="container">
+    <div class="row">
+        <Virtualize Items="@events" Context="ev">
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                <EventCard EventName="@ev.Name" EventDate="@ev.Date" Location="@ev.Location" />
+            </div>
+        </Virtualize>
+    </div>
+</div>
+
+@code {
+    private List<Event> events = new();
+
+    protected override void OnInitialized()
+    {
+        // Simulate large dataset
+        for (int i = 1; i <= 1000; i++)
+        {
+            events.Add(new Event
+            {
+                Name = $"Event {i}",
+                Date = DateTime.Now.AddDays(i),
+                Location = $"City {i}"
+            });
+        }
+    }
+}

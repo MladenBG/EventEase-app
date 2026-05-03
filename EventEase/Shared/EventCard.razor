@@ -1,0 +1,17 @@
+@code {
+    [Parameter] public string EventName { get; set; } = string.Empty;
+    [Parameter] public DateTime EventDate { get; set; }
+    [Parameter] public string Location { get; set; } = string.Empty;
+
+    private string SafeEventName => string.IsNullOrWhiteSpace(EventName) ? "UnnamedEvent" : EventName;
+    private string SafeLocation => string.IsNullOrWhiteSpace(Location) ? "Location TBD" : Location;
+}
+
+<div class="card h-100">
+    <div class="card-body bg-success-gradient">
+        <h5 class="card-title">@SafeEventName</h5>
+        <p class="card-text"><strong>Date:</strong> @(EventDate == default ? "Date TBD" : EventDate.ToString("MMM dd, yyyy"))</p>
+        <p class="card-text"><strong>Location:</strong> @SafeLocation</p>
+        <NavLink class="btn btn-primary btn-sm" href="@($"/details/{SafeEventName}")">View Details</NavLink>
+    </div>
+</div>

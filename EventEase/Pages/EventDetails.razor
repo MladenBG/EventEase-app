@@ -1,0 +1,23 @@
+@page "/details/{eventName}"
+@using EventEase.Services
+@inject UserSession Session   
+
+<h2>Event Details: @eventName</h2>
+
+@if (string.IsNullOrWhiteSpace(eventName))
+{
+    <p role="alert">Invalid event name.</p>
+}
+else if (Session.IsRegistered(eventName))
+{
+    <p class="text-success">✅ You are registered for this event.</p>
+}
+else
+{
+    <p>More information will go here.</p>
+    <NavLink href="@($"/register?event={eventName}")" class="btn btn-primary">Register</NavLink>
+}
+
+@code {
+    [Parameter] public string? eventName { get; set; }
+}
